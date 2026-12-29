@@ -841,7 +841,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
 const pageInfo=JSON.parse($('#meta').textContent), slides=$$('.slide'), count=slides.length, stage=$('#stage'), tools=$('#tools'), panel=$('#panel'), zoom=$('#zoom'), media=matchMedia('(prefers-reduced-motion: reduce)');
-let position=-1, currentPanel='', hideHandle, motion=[], swipe=null;
+let position=-1, currentPanel='', hideHandle, motion=[], swipe=null, focusByTab=false;
 const padded=(x)=>String(x).padStart(2,'0'), mmss=(s)=>padded(Math.floor(s/60))+':'+padded(Math.floor(s%60)), clamped=x=>Math.max(0,Math.min(x,count-1));
 function fit(){document.documentElement.style.setProperty('--scale',Math.min(document.documentElement.clientWidth/1600,document.documentElement.clientHeight/900))}
 addEventListener('resize',fit);fit();
@@ -855,6 +855,7 @@ function showTools(ms=2700){tools.classList.remove('quiet');clearTimeout(hideHan
 function hideTools(){if(tools.contains(document.activeElement))document.activeElement.blur();tools.classList.add('quiet')}
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!panel.open&&!zoom.open)showTools(2200)});
 tools.addEventListener('focusin',()=>showTools());
+window.addEventListener('pointerdown',()=>{focusByTab=false},{capture:true});
 function sync(){
  $('#counter').textContent=padded(position+1)+' / '+padded(count);
  $('[data-c="back"]').disabled=position===0;$('[data-c="go"]').disabled=position===count-1;
@@ -889,7 +890,16 @@ function openZoom(img){const pic=img.cloneNode(true);pic.removeAttribute('class'
 $$('[data-zoom]').forEach(el=>el.onclick=()=>openZoom($('img',el)));
 stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')swipe=[e.clientX,e.clientY,Date.now()]});
 stage.addEventListener('pointerup',e=>{if(!swipe||e.pointerType==='mouse')return;const [x,y,t]=swipe;swipe=null;const dx=e.clientX-x;if(Date.now()-t<800&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(y-e.clientY)*1.6){e.preventDefault();step(dx<0?1:-1)}else if(!e.target.closest('a,button'))showTools()});
-stage.addEventListener('click',e=>{if(e.target.closest('button,a')||e.detail===0||!e.pointerType||e.pointerType!=='mouse')return;let k=(e.clientX-stage.getBoundingClientRect().left)/stage.getBoundingClientRect().width;if(k<.17)step(-1);else if(k>.83)step(1);else showTools()});
+stage.addEventListener('click',e=>{
+ if(e.target.closest('button,a,input,textarea,select,[contenteditable]')||e.detail===0||(e.pointerType&&e.pointerType!=='mouse')||panel.open||zoom.open)return;
+ if(inFullscreen()){e.preventDefault();step(1);hideTools();return}
+ let k=(e.clientX-stage.getBoundingClientRect().left)/stage.getBoundingClientRect().width;
+ if(k<.17)step(-1);else if(k>.83)step(1);else showTools();
+});
+stage.addEventListener('contextmenu',e=>{
+ if(!inFullscreen()||panel.open||zoom.open||e.target.closest('button,a,input,textarea,select,[contenteditable]'))return;
+ e.preventDefault();step(-1);hideTools();
+});
 function openPanel(type){
  if(zoom.open)zoom.close();
  if(panel.open&&currentPanel===type){panel.close();return}
@@ -900,12 +910,34 @@ function openPanel(type){
   $('#panelContent').innerHTML='<div class="sources" style="border:0;padding-top:0;gap:16px">'+links.map(([name,url])=>'<a rel="noopener" target="_blank" href="'+url+'">'+name+' ↗</a>').join('')+'</div>';
  }else{
  $('#panelTitle').textContent='20 分鐘參賽分享　／　目錄';
- $('#panelContent').innerHTML='<div class="toc">'+pageInfo.map((s,i)=>'<button data-page="'+i+'" aria-current="'+(i===position)+'"><b>'+padded(i+1)+'</b>'+s.title+'<span>'+mmss(s.start)+'</span></button>').join('')+'</div><p class="shortcuts">← → 翻頁　　S 資料來源　　F 全螢幕　　M 目錄　　Esc 關閉<br>動畫頁　K 播放或暫停　　R 重播　　1 / 2 / 3 跳至各段</p>';
+ $('#panelContent').innerHTML='<div class="toc">'+pageInfo.map((s,i)=>'<button data-page="'+i+'" aria-current="'+(i===position)+'"><b>'+padded(i+1)+'</b>'+s.title+'<span>'+mmss(s.start)+'</span></button>').join('')+'</div><p class="shortcuts">← → / ↑ ↓ / PageUp、PageDown 翻頁　　空白鍵下一頁　　S 資料來源　　F 全螢幕　　M 目錄　　Esc 關閉<br>動畫頁　K 播放或暫停　　R 重播　　1 / 2 / 3 跳至各段</p>';
  }
  if(!panel.open)panel.showModal();panel.scrollTop=0
 }
-[panel,zoom].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{if(d===panel)currentPanel='';showTools(1550)})});
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen()}catch(e){showTools()}}
+[panel,zoom].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{if(d===panel)currentPanel='';showTools(1550);if(inFullscreen())focusStage()})});
+function inFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
+function focusStage(){
+ if(panel.open||zoom.open)return;
+ const focused=document.activeElement;
+ if(focused?.matches?.('input,textarea,select,[role="textbox"],[contenteditable]:not([contenteditable="false"])'))return;
+ focusByTab=false;
+ stage.tabIndex=-1;
+ if(focused!==stage)focused?.blur?.();
+ stage.focus({preventScroll:true});
+}
+async function fullscreen(){
+ try{
+  if(inFullscreen()){
+   if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen?.();
+  }else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+  else document.documentElement.webkitRequestFullscreen?.();
+  requestAnimationFrame(()=>{fit();focusStage()});
+ }catch(e){showTools();focusStage()}
+}
+function fullscreenChanged(){requestAnimationFrame(()=>{fit();focusStage()})}
+document.addEventListener('fullscreenchange',fullscreenChanged);
+document.addEventListener('webkitfullscreenchange',fullscreenChanged);
+window.addEventListener('focus',()=>{if(inFullscreen())focusStage()});
 function action(e){
  const el=e.target.closest('[data-page],[data-c]');if(!el||el.disabled)return;
  const act=el.dataset.c;if(el.dataset.page!==undefined){panel.close();showPage(+el.dataset.page);return}
@@ -914,22 +946,48 @@ function action(e){
  if(act==='close'){if(zoom.open)zoom.close();if(panel.open)panel.close()}
  if(tools.contains(el)&&e.detail>0){el.blur();showTools(1800)}
 }
+function presenterKey(e){
+ const legacy={8:'Backspace',13:'Enter',27:'Escape',32:' ',33:'PageUp',34:'PageDown',35:'End',36:'Home',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'};
+ const aliases={Space:' ',Spacebar:' ',NumpadEnter:'Enter',Return:'Enter',Esc:'Escape',Left:'ArrowLeft',Right:'ArrowRight',Up:'ArrowUp',Down:'ArrowDown',Next:'PageDown',Prior:'PageUp'};
+ let key=e.key;
+ if(!key||key==='Unidentified')key=legacy[e.keyCode||e.which]||e.code||'';
+ key=aliases[key]||key;
+ return key.length===1?key.toLowerCase():key;
+}
 function keys(e){
  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
- const key=e.key.length===1?e.key.toLowerCase():e.key;
- if(key==='Escape'){if(zoom.open){zoom.close();e.preventDefault()}else if(panel.open){panel.close();e.preventDefault()}return}
+ const key=presenterKey(e),target=e.target instanceof Element?e.target:document.activeElement;
+ if(key==='Tab'){focusByTab=true;return;}
+ if(target?.closest?.('input,textarea,select,[role="textbox"],[contenteditable]:not([contenteditable="false"])'))return;
+ if(key==='Escape'){
+  if(zoom.open){zoom.close();e.preventDefault();e.stopImmediatePropagation()}
+  else if(panel.open){panel.close();e.preventDefault();e.stopImmediatePropagation()}
+  return;
+ }
  if(zoom.open)return;
- if((key==='Enter'||key===' ')&&e.target.closest?.('button,a'))return;
- if(key==='m'){openPanel('menu');e.preventDefault();return}
- if(key==='s'){openPanel('refs');e.preventDefault();return}
- if(key==='f'){fullscreen();e.preventDefault();return}
+ const control=target?.closest?.('button,a,video,audio,[role="button"]');
+ if((key==='Enter'||key===' ')&&control&&!(inFullscreen()&&control.matches('[data-c="screen"]')&&!focusByTab))return;
+ if(['m','s','f'].includes(key)){
+  if(e.repeat)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(key==='m')openPanel('menu');else if(key==='s')openPanel('refs');else fullscreen();
+  return;
+ }
  if(panel.open)return;
- if(['ArrowRight','PageDown',' ','Enter'].includes(key))step(1);
- else if(['ArrowLeft','PageUp','Backspace'].includes(key))step(-1);
- else if(key==='Home')showPage(0);else if(key==='End')showPage(count-1);else return;
- e.preventDefault();if(!panel.open)hideTools()
+ // Keep the error-chart's deliberate up/down record selection available.
+ if(['ArrowUp','ArrowDown'].includes(key)&&target?.closest?.('.probe,[role="slider"],[role="listbox"]'))return;
+ let dir=0,edge=null;
+ if(['ArrowRight','ArrowDown','PageDown','Enter',' ','n'].includes(key))dir=e.shiftKey&&key===' '?-1:1;
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace','p'].includes(key))dir=-1;
+ else if(key==='Home')edge=0;else if(key==='End')edge=count-1;else return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.repeat)return;
+ if(control?.matches('[data-c="screen"]')&&inFullscreen())focusStage();
+ if(edge!==null)showPage(edge);else step(dir);
+ if(!panel.open)hideTools();
 }
-document.addEventListener('click',action);document.addEventListener('keydown',keys);
+document.addEventListener('click',action);
+window.addEventListener('keydown',keys,{capture:true});
 function initMovie(slide) {
  const video=slide.querySelector('video'), wrap=slide.querySelector('.cinema'), toggle=slide.querySelector('.run'), again=slide.querySelector('.again'), chapters=Array.from(slide.querySelectorAll('.segment'));
  const duration=Number(slide.dataset.length), marks=chapters.map(b=>Number(b.dataset.start));
