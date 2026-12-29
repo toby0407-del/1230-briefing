@@ -448,7 +448,15 @@ html.soft #stage .switch .turnline,html.soft #stage .team .row,html.soft #stage 
 .errorFormula{left:85px;top:745px;font-size:22px;color:#bdcbb2;width:365px;line-height:1.5}.errorReadout{left:85px;top:575px;width:375px;display:flex;flex-direction:column;gap:12px;font-size:23px;color:#d5e4c6}.errorReadout b{color:#d1e6a5}
 @media(prefers-reduced-motion:no-preference){.manualScene[data-step="2"] .heightRay{animation:measureBeam 2s linear infinite}@keyframes measureBeam{to{stroke-dashoffset:-28}}}
 @media(prefers-reduced-motion:reduce){.manualLayer{transition:none}.geoTree{animation:none}}
-.beforeAfter.errorSummary{top:301px}.beforeAfter.errorSummary p{font-size:28px;line-height:1.3;margin:0 0 7px}.beforeAfter.errorSummary>strong{display:block;font-size:107px;line-height:1}.beforeAfter.errorSummary>strong span{font-size:56px}.beforeAfter.errorSummary .oldRate{color:#97a18c}.dropArrow22{display:block;width:86px;height:65px;margin:17px 0 16px 65px}.manualPhotoGrid{position:absolute;left:82px;right:82px;top:246px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.manualPhotoGrid figure{min-width:0;margin:0}.manualPhotoGrid img{display:block;width:100%;height:450px;object-fit:cover;object-position:center center;border-radius:3px}.manualPhotoGrid figcaption{margin:22px 0 0}.manualPhotoGrid h3{display:flex;align-items:baseline;gap:17px;margin:0;font-size:35px;line-height:1.3;color:var(--paper);font-weight:800;letter-spacing:-.5px}.manualPhotoGrid h3 b{font-family:BC,Impact,sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--lime);letter-spacing:0}.manualPhotoGrid figcaption p{margin-top:12px;font-size:23px;line-height:1.45;font-weight:530;color:#bfc7b7;letter-spacing:0}</style>
+.beforeAfter.errorSummary{top:301px}.beforeAfter.errorSummary p{font-size:28px;line-height:1.3;margin:0 0 7px}.beforeAfter.errorSummary>strong{display:block;font-size:107px;line-height:1}.beforeAfter.errorSummary>strong span{font-size:56px}.beforeAfter.errorSummary .oldRate{color:#97a18c}.dropArrow22{display:block;width:86px;height:65px;margin:17px 0 16px 65px}.manualPhotoGrid{position:absolute;left:82px;right:82px;top:246px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.manualPhotoGrid figure{min-width:0;margin:0}.manualPhotoGrid img{display:block;width:100%;height:450px;object-fit:cover;object-position:center center;border-radius:3px}.manualPhotoGrid figcaption{margin:22px 0 0}.manualPhotoGrid h3{display:flex;align-items:baseline;gap:17px;margin:0;font-size:35px;line-height:1.3;color:var(--paper);font-weight:800;letter-spacing:-.5px}.manualPhotoGrid h3 b{font-family:BC,Impact,sans-serif;font-size:42px;font-weight:800;line-height:1;color:var(--lime);letter-spacing:0}.manualPhotoGrid figcaption p{margin-top:12px;font-size:23px;line-height:1.45;font-weight:530;color:#bfc7b7;letter-spacing:0}
+.remoteSetup{padding:22px 26px 28px;font:500 17px/1.65 TC,sans-serif}
+.remoteSetup p{margin:0 0 18px}.remoteSetup button{font:650 17px/1.5 TC,sans-serif;border:1px solid #6e806d;border-radius:9px;padding:12px 16px;background:transparent;color:inherit;cursor:pointer}
+#remoteTest{display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px;background:#15261d;color:#eff3e9;border-radius:10px;margin:18px 0;outline-offset:4px;min-height:135px}
+#remoteTest small{opacity:.72}#remoteSignal{font-size:29px;overflow-wrap:anywhere}#remoteResult{color:#c4d7b8}
+.remotePairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.remotePairs b{display:block;font-size:15px;font-weight:500;color:#567052;margin-top:4px}
+#remoteHint{margin:16px 0;min-height:55px}.remoteActions{display:flex;gap:12px;margin-bottom:20px}.remoteActions button:first-child{background:#c6d9b6}.remoteSetup details{border-top:1px solid #0003;padding-top:14px}.remoteSetup details p{margin:12px 0 0;font-size:15px}.remoteSetup summary{cursor:pointer;font-weight:650}
+@media(max-width:520px){.remotePairs{grid-template-columns:1fr}.remoteSetup{padding:18px}#remoteSignal{font-size:23px}}
+</style>
 <!-- Embedded typography
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 
@@ -830,7 +838,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button data-c="back" title="上一頁（←）" aria-label="上一頁">←</button>
 <button data-c="position" id="counter" title="跳到指定頁"></button>
 <button data-c="go" title="下一頁（→）" aria-label="下一頁">→</button><i></i>
-<button data-c="refs" title="資料來源（S）">來源</button><button data-c="screen" title="全螢幕（F）" aria-label="全螢幕">⛶</button>
+<button data-c="refs" title="資料來源（S）">來源</button><button data-c="remote" title="簡報筆設定與測試">簡報筆</button><button data-c="screen" title="全螢幕（F）" aria-label="全螢幕">⛶</button>
 </nav>
 <dialog id="panel" aria-labelledby="panelTitle"><div id="headPane"><h2 id="panelTitle"></h2><button data-c="close" aria-label="關閉">×</button></div><div id="panelContent"></div></dialog>
 <dialog id="zoom" aria-label="放大操作畫面"><button data-c="close" aria-label="關閉">×</button><div></div></dialog>
@@ -904,7 +912,7 @@ function openPanel(type){
  if(zoom.open)zoom.close();
  if(panel.open&&currentPanel===type){panel.close();return}
  currentPanel=type;hideTools();
- if(type==='refs'){
+ if(type==='remote'){showRemote()}else if(type==='refs'){
   $('#panelTitle').textContent='參考資料';
   const links = Array.from(new Map(pageInfo.flatMap(p=>p.sources)));
   $('#panelContent').innerHTML='<div class="sources" style="border:0;padding-top:0;gap:16px">'+links.map(([name,url])=>'<a rel="noopener" target="_blank" href="'+url+'">'+name+' ↗</a>').join('')+'</div>';
@@ -912,7 +920,7 @@ function openPanel(type){
  $('#panelTitle').textContent='20 分鐘參賽分享　／　目錄';
  $('#panelContent').innerHTML='<div class="toc">'+pageInfo.map((s,i)=>'<button data-page="'+i+'" aria-current="'+(i===position)+'"><b>'+padded(i+1)+'</b>'+s.title+'<span>'+mmss(s.start)+'</span></button>').join('')+'</div><p class="shortcuts">← → / ↑ ↓ / PageUp、PageDown 翻頁　　空白鍵下一頁　　S 資料來源　　F 全螢幕　　M 目錄　　Esc 關閉<br>動畫頁　K 播放或暫停　　R 重播　　1 / 2 / 3 跳至各段</p>';
  }
- if(!panel.open)panel.showModal();panel.scrollTop=0
+ if(!panel.open)panel.showModal();panel.scrollTop=0;if(type==='remote')$('#remoteTest').focus({preventScroll:true})
 }
 [panel,zoom].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{if(d===panel)currentPanel='';showTools(1550);if(inFullscreen())focusStage()})});
 function inFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
@@ -940,7 +948,7 @@ document.addEventListener('webkitfullscreenchange',fullscreenChanged);
 window.addEventListener('focus',()=>{if(inFullscreen())focusStage()});
 function action(e){
  const el=e.target.closest('[data-page],[data-c]');if(!el||el.disabled)return;
- const act=el.dataset.c;if(el.dataset.page!==undefined){panel.close();showPage(+el.dataset.page);return}
+ const act=el.dataset.c;if(act==='remote')openPanel('remote');if(el.dataset.page!==undefined){panel.close();showPage(+el.dataset.page);return}
  if(act==='go')step(1);if(act==='back')step(-1);if(act==='menu'||act==='position')openPanel('menu');
  if(act==='refs')openPanel('refs');if(act==='screen')fullscreen();
  if(act==='close'){if(zoom.open)zoom.close();if(panel.open)panel.close()}
@@ -987,7 +995,126 @@ function keys(e){
  if(!panel.open)hideTools();
 }
 document.addEventListener('click',action);
-window.addEventListener('keydown',keys,{capture:true});
+// Only presentation controls are remembered. No event history is stored or sent.
+const remoteStore='1230-presenter-controls-v1';
+let remoteMap={},remoteCapture='',remoteQuietUntil=0,remoteWheelAt=-Infinity;
+const remoteDown=new Set();
+try{const saved=JSON.parse(localStorage.getItem(remoteStore)||'{}');for(const dir of ['next','back'])if(typeof saved[dir]==='string'&&saved[dir].length<100)remoteMap[dir]=saved[dir]}catch(e){}
+function saveRemote(){try{localStorage.setItem(remoteStore,JSON.stringify(remoteMap))}catch(e){}}
+function keySignal(e){
+ const key=presenterKey(e);
+ if(!key||['Shift','Control','Alt','Meta','CapsLock','Unidentified'].includes(key))return '';
+ return 'key:'+['ctrl','alt','meta','shift'].filter(m=>e[m+'Key']).join('+')+':'+key;
+}
+function remoteLabel(signal){
+ if(!signal)return '尚未配對';
+ if(signal.startsWith('mouse:'))return '滑鼠按鍵 '+signal.slice(6);
+ if(signal.startsWith('wheel:'))return signal.endsWith('down')?'滾輪向下':'滾輪向上';
+ const parts=signal.split(':'),names={' ':'空白鍵',ArrowRight:'→',ArrowLeft:'←',ArrowUp:'↑',ArrowDown:'↓'};
+ return (parts[1]?parts[1]+' + ':'')+(names[parts[2]]||parts[2]||signal);
+}
+function remoteDirection(signal){return signal===remoteMap.next?1:signal===remoteMap.back?-1:0}
+function stopRemote(e){e.preventDefault();e.stopImmediatePropagation()}
+function remoteReady(){return !panel.open&&!zoom.open}
+function remoteTurn(dir,e){stopRemote(e);if(e.repeat)return;step(dir);focusStage();hideTools()}
+function showRemote(){
+ remoteCapture='';
+ $('#panelTitle').textContent='簡報筆設定';
+ $('#panelContent').innerHTML='<div class="remoteSetup"><p>先按簡報筆，看看下方有沒有收到訊號。若無法翻頁，再配對兩個按鈕。</p><div id="remoteTest" tabindex="0" role="group" aria-label="簡報筆訊號測試區"><small>收到的訊號</small><strong id="remoteSignal" aria-live="polite">等待按鍵…</strong><span id="remoteResult" aria-live="polite">設定期間不會換頁</span></div><div class="remotePairs"><button data-remote="next">配對「下一頁」<b id="remoteNext"></b></button><button data-remote="back">配對「上一頁」<b id="remoteBack"></b></button></div><p id="remoteHint" role="status">一般翻頁筆可直接使用 PageDown / PageUp、方向鍵、空白鍵或 Enter。</p><div class="remoteActions"><button data-remote="start">開始放映</button><button data-remote="reset">清除配對</button></div><details><summary>按了完全沒有訊號？</summary><p>先點一下上方測試區，再按簡報筆。仍沒訊號時，請檢查接收器、電池，或將簡報筆切換為鍵盤／簡報模式。被系統攔截的音量、雷射或專用程式指令，網頁無法接收。</p><p>滑鼠模式支援全螢幕左鍵、右鍵。滾輪可先配對；配對滾輪時請把游標放在測試區。瀏覽器返回／前進側鍵可能被 Chrome 攔截，請改用簡報模式。配對只保存在這台瀏覽器。</p></details></div>';
+ updateRemoteLabels();
+ $('#remoteTest').focus({preventScroll:true});
+}
+function updateRemoteLabels(){
+ const n=$('#remoteNext'),b=$('#remoteBack');
+ if(n)n.textContent=remoteMap.next?remoteLabel(remoteMap.next):'預設翻頁鍵';
+ if(b)b.textContent=remoteMap.back?remoteLabel(remoteMap.back):'預設翻頁鍵';
+}
+function remoteObserve(signal,e,defaultDir=0){
+ if(!panel.open||currentPanel!=='remote'||!signal)return false;
+ stopRemote(e);
+ if(e.repeat)return true;
+ $('#remoteSignal').textContent=remoteLabel(signal);
+ if(performance.now()<remoteQuietUntil)return true;
+ if(remoteCapture){
+  if(signal==='key::Escape'||signal==='key::Tab'||signal.includes('meta')){
+   $('#remoteHint').textContent='請用其他按鍵配對；Esc、Tab 與系統快捷鍵保留原本功能。';return true;
+  }
+  const other=remoteCapture==='next'?'back':'next';
+  if(remoteMap[other]===signal){$('#remoteHint').textContent='上一頁與下一頁要用不同按鈕，請再按一次。';return true}
+  remoteMap[remoteCapture]=signal;saveRemote();updateRemoteLabels();
+  $('#remoteHint').textContent=(remoteCapture==='next'?'下一頁':'上一頁')+'已配對。可以再按一次測試，或配對另一個按鈕。';
+  remoteCapture='';remoteQuietUntil=performance.now()+300;
+ }
+ const dir=remoteDirection(signal)||defaultDir;
+ $('#remoteResult').textContent=dir===1?'✓ 下一頁訊號正常':dir===-1?'✓ 上一頁訊號正常':'收到訊號，可以用上方按鈕配對';
+ return true;
+}
+function remoteAction(e){
+ const el=e.target.closest('[data-remote]');if(!el)return;
+ stopRemote(e);const act=el.dataset.remote;
+ if(act==='next'||act==='back'){
+  remoteCapture=act;remoteQuietUntil=0;remoteWheelAt=-Infinity;
+  $('#remoteHint').textContent='現在按簡報筆的「'+(act==='next'?'下一頁':'上一頁')+'」按鈕。';
+  $('#remoteSignal').textContent='等待配對…';$('#remoteTest').focus({preventScroll:true});
+ }else if(act==='reset'){
+  remoteMap={};remoteCapture='';saveRemote();updateRemoteLabels();$('#remoteHint').textContent='已清除配對，恢復預設翻頁鍵。';
+ }else if(act==='start'){
+  remoteCapture='';panel.close();if(!inFullscreen())fullscreen();else focusStage();
+ }
+}
+window.addEventListener('click',remoteAction,{capture:true});
+function receiveRemoteKey(e){
+ const signal=keySignal(e);
+ if(e.type==='keydown')remoteDown.add(signal);
+ else{const down=remoteDown.delete(signal);if(down)return}
+ // Editable fields and ordinary browser shortcuts remain native.
+ const editable=e.target?.closest?.('input,textarea,select,[role="textbox"],[contenteditable]:not([contenteditable="false"])');
+ if(editable||e.isComposing)return;
+ const key=presenterKey(e);
+ if(panel.open&&currentPanel==='remote'&&key!=='Tab'&&key!=='Escape'&&!e.metaKey){
+  // Enter and Space still activate settings buttons when deliberately focused.
+  if(!remoteCapture&&['Enter',' '].includes(key)&&e.target?.closest?.('button,a,summary'))return;
+ const dir=key===' '&&e.shiftKey?-1:['ArrowRight','ArrowDown','PageDown','Enter',' ','n'].includes(key)?1:['ArrowLeft','ArrowUp','PageUp','Backspace','p'].includes(key)?-1:0;
+  if(remoteObserve(signal,e,dir))return;
+ }
+ if(!e.metaKey&&remoteReady()&&remoteDirection(signal))return remoteTurn(remoteDirection(signal),e);
+ keys(e);
+}
+window.addEventListener('keydown',receiveRemoteKey,{capture:true});
+// Some receivers report key release only. A normal down/up pair still advances once.
+window.addEventListener('keyup',receiveRemoteKey,{capture:true});
+window.addEventListener('blur',()=>remoteDown.clear());
+window.addEventListener('pointerdown',e=>{
+ if(e.pointerType&&e.pointerType!=='mouse')return;
+ if(e.button>2)return;
+ const signal='mouse:'+e.button;
+ if(panel.open&&currentPanel==='remote'&&e.target.closest('#remoteTest')){
+  if(remoteObserve(signal,e,e.button===0?1:e.button===2?-1:0))remoteQuietUntil=performance.now()+300;
+  return;
+ }
+ if(!remoteReady()||!inFullscreen()||e.target.closest('button,a,input,textarea,select,[contenteditable]'))return;
+ const dir=remoteDirection(signal);
+ if(dir){remoteTurn(dir,e);remoteMouseClickUntil=performance.now()+450;remoteMouseButton=e.button;remoteMouseTarget=e.target}
+},{capture:true});
+let remoteMouseClickUntil=0,remoteMouseButton=-1,remoteMouseTarget=null;
+for(const type of ['mousedown','mouseup'])window.addEventListener(type,e=>{
+ if(inFullscreen()&&remoteReady()&&remoteDirection('mouse:'+e.button)&&!e.target.closest('button,a,input,textarea,select,[contenteditable]'))stopRemote(e);
+},{capture:true});
+for(const type of ['click','auxclick','contextmenu'])window.addEventListener(type,e=>{
+ if(performance.now()<remoteMouseClickUntil&&e.button===remoteMouseButton&&e.target===remoteMouseTarget){stopRemote(e);remoteMouseClickUntil=0;return}
+ if(panel.open&&currentPanel==='remote'&&e.target.closest('#remoteTest'))stopRemote(e);
+},{capture:true});
+window.addEventListener('wheel',e=>{
+ if(!e.deltaY)return;
+ const signal=e.deltaY>0?'wheel:down':'wheel:up',now=performance.now(),fresh=now-remoteWheelAt>450;
+ if(panel.open&&currentPanel==='remote'&&e.target.closest('#remoteTest')){
+  remoteWheelAt=now;stopRemote(e);if(fresh)remoteObserve(signal,e);return;
+ }
+ const dir=remoteDirection(signal);
+ if(!remoteReady()||!inFullscreen()||!dir||e.ctrlKey||e.metaKey)return;
+ remoteWheelAt=now;stopRemote(e);if(fresh)remoteTurn(dir,e);
+},{capture:true,passive:false});
+
 function initMovie(slide) {
  const video=slide.querySelector('video'), wrap=slide.querySelector('.cinema'), toggle=slide.querySelector('.run'), again=slide.querySelector('.again'), chapters=Array.from(slide.querySelectorAll('.segment'));
  const duration=Number(slide.dataset.length), marks=chapters.map(b=>Number(b.dataset.start));
@@ -1148,6 +1275,7 @@ function onFieldPage(page){
 
 function byHash(){const hash=parseInt(location.hash.slice(1),10);showPage(Number.isFinite(hash)?hash-1:0,false,false)}
 addEventListener('hashchange',byHash);byHash();if(position!==count-1)showTools(4200);
+if(new URLSearchParams(location.search).has('remote'))openPanel('remote');
 })();
 </script>
 <!-- 3D character and animation assets: Microsoft Rocketbox, converted by rocketbox-threejs.
